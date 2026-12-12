@@ -9,7 +9,22 @@ workflows:
         script: |
           cd welfare_scheme_assistant_project/flutter_app
           flutter create --platforms=android .
-          sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET"\/>\n    <application/' android/app/src/main/AndroidManifest.xml
+          python3 -c '
+          from pathlib import Path
+
+          # 1. Add INTERNET permission & HTTPS query intent for url_launcher
+          m = Path("android/app/src/main/AndroidManifest.xml")
+          txt = m.read_text()
+          if "android.permission.INTERNET" not in txt:
+              txt = txt.replace("<application", "<uses-permission android:name=\"android.permission.INTERNET\"/>\n    <application", 1)
+          if "<queries>" not in txt:
+              txt = txt.replace("</manifest>", "    <queries><intent><action android:name=\"android.intent.action.VIEW\"/><data android:scheme=\"https\"/></intent></queries>\n</manifest>", 1)
+          m.write_text(txt)
+
+          # 2. Update FilePicker API for file_picker v13+
+          a = Path("lib/screens/admin_screen.dart")
+          a.write_text(a.read_text().replace("FilePicker.platform.pickFiles", "FilePicker.pickFiles"))
+          '
           flutter pub upgrade --major-versions
           flutter build apk --release --dart-define=API_BASE_URL=https://welfare-scheme-assistant-project.onrender.com
     artifacts:
