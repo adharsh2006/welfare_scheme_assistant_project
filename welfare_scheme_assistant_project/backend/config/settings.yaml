@@ -1,0 +1,79 @@
+project:
+  name: "Hallucination-Aware Bilingual Welfare Scheme Assistant"
+  version: "1.0.0"
+  default_language: "en"
+  supported_languages: ["en", "ta"]
+
+paths:
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  schemes_db_path: "data/processed/schemes.json"
+  chunks_path: "data/processed/chunks.jsonl"
+  index_dir: "data/indexes"
+  uploads_dir: "data/uploads"
+  eval_dir: "data/eval"
+  ingestion_log_path: "data/processed/ingestion_logs.json"
+
+ingestion:
+  user_agent: "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+  request_timeout_seconds: 15
+  rate_limit_delay_seconds: 1.0
+  respect_robots_txt: true
+  allowed_official_domains:
+    - "myscheme.gov.in"
+    - "www.myscheme.gov.in"
+    - "services.india.gov.in"
+    - "www.india.gov.in"
+    - "pmkisan.gov.in"
+    - "scholarships.gov.in"
+    - "pmjay.gov.in"
+    - "nha.gov.in"
+    - "pmaymis.gov.in"
+    - "pmayg.nic.in"
+    - "mudra.org.in"
+    - "jansuraksha.gov.in"
+    - "nrega.nic.in"
+    - "tn.gov.in"
+    - "www.tn.gov.in"
+    - "tnsocialwelfare.tn.gov.in"
+    - "tnlabour.tn.gov.in"
+  categories:
+    - "Agriculture and farmers"
+    - "Education and scholarships"
+    - "Women and child welfare"
+    - "Healthcare and health insurance"
+    - "Employment and skill development"
+    - "Entrepreneurship and MSMEs"
+    - "Housing"
+    - "Financial inclusion"
+    - "Pension and social security"
+    - "Rural development"
+    - "Disability assistance"
+    - "Tribal and minority welfare"
+    - "Food security"
+    - "Energy and sanitation"
+
+chunking:
+  max_chunk_chars: 900
+  overlap_chars: 120
+  preserve_fields: true
+
+retrieval:
+  embedder_backend: "tfidf_dense"  # options: tfidf_dense, bge_m3
+  bge_m3_model: "BAAI/bge-m3"
+  reranker_backend: "lexical_cross"  # options: lexical_cross, bge_reranker_v2_m3
+  bge_reranker_model: "BAAI/bge-reranker-v2-m3"
+  dense_top_k: 12
+  bm25_top_k: 12
+  rrf_k: 60
+  fusion_top_k: 15
+  reranker_top_n: 5
+  min_similarity_threshold: 0.45
+
+verification:
+  nli_backend: "calibrated_heuristic"  # options: calibrated_heuristic, indicxnli, mdeberta
+  entailment_threshold: 0.60
+  contradiction_threshold: 0.55
+  early_exit_on_critical_fail: true
+  csc_referral_url: "https://locator.csccloud.in/"
+  myscheme_portal_url: "https://www.myscheme.gov.in/"

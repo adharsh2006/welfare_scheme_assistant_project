@@ -1,0 +1,63 @@
+{
+  "knowledge_base_schemes": 17,
+  "eval_queries_count": 11,
+  "claim_benchmark_count": 8,
+  "retrieval_comparison": {
+    "Vanilla RAG (Dense FAISS)": {
+      "MRR": 1.0,
+      "Recall@1": 1.0,
+      "nDCG@1": 1.0,
+      "Recall@3": 1.0,
+      "nDCG@3": 1.0,
+      "Recall@5": 1.0,
+      "nDCG@5": 1.0,
+      "avg_retrieval_latency_ms": 1.31
+    },
+    "Reranker-Only RAG (Dense + Cross-Rerank)": {
+      "MRR": 1.0,
+      "Recall@1": 1.0,
+      "nDCG@1": 1.0,
+      "Recall@3": 1.0,
+      "nDCG@3": 1.0,
+      "Recall@5": 1.0,
+      "nDCG@5": 1.0,
+      "avg_retrieval_latency_ms": 0.92
+    },
+    "Proposed Hybrid RAG (FAISS + BM25 + RRF + Rerank)": {
+      "MRR": 1.0,
+      "Recall@1": 1.0,
+      "nDCG@1": 1.0,
+      "Recall@3": 1.0,
+      "nDCG@3": 1.0,
+      "Recall@5": 1.0,
+      "nDCG@5": 1.0,
+      "avg_retrieval_latency_ms": 1.24
+    }
+  },
+  "end_to_end_proposed": {
+    "avg_latency_ms": 14.23,
+    "avg_citation_support_rate": 0.9091,
+    "abstention_precision": 0.5,
+    "claim_verification_f1": 0.8889,
+    "claim_verification_confusion": {
+      "TP": 4,
+      "FP": 1,
+      "FN": 0,
+      "TN": 3
+    }
+  },
+  "chunking_comparison": {
+    "max_500_overlap_80": {
+      "total_chunks": 89,
+      "avg_chunk_chars": 322.0
+    },
+    "max_900_overlap_120": {
+      "total_chunks": 85,
+      "avg_chunk_chars": 329.4
+    },
+    "max_1400_overlap_150": {
+      "total_chunks": 85,
+      "avg_chunk_chars": 329.4
+    }
+  }
+}
