@@ -9,7 +9,8 @@ workflows:
         script: |
           cd welfare_scheme_assistant_project/flutter_app
           flutter create --platforms=android .
-          flutter pub get
+          sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET"\/>\n    <application/' android/app/src/main/AndroidManifest.xml
+          flutter pub upgrade --major-versions
           flutter build apk --release --dart-define=API_BASE_URL=https://welfare-scheme-assistant-project.onrender.com
     artifacts:
       - welfare_scheme_assistant_project/flutter_app/build/app/outputs/flutter-apk/*.apk
