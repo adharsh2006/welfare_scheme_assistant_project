@@ -23,7 +23,16 @@ workflows:
 
           # 2. Update FilePicker API for file_picker v13+
           a = Path("lib/screens/admin_screen.dart")
-          a.write_text(a.read_text().replace("FilePicker.platform.pickFiles", "FilePicker.pickFiles"))
+          atxt = a.read_text()
+          atxt = atxt.replace("FilePicker.platform.pickFiles", "FilePicker.pickFile")
+          atxt = atxt.replace("      withData: true,\n", "")
+          atxt = atxt.replace(
+              "if (res == null || res.files.single.bytes == null) return;",
+              "if (res == null) return;\n    final pdfBytes = await res.readAsBytes();"
+          )
+          atxt = atxt.replace("bytes: res.files.single.bytes!,", "bytes: pdfBytes,")
+          atxt = atxt.replace("filename: res.files.single.name,", "filename: res.name,")
+          a.write_text(atxt)
           '
           flutter pub upgrade --major-versions
           flutter build apk --release --dart-define=API_BASE_URL=https://welfare-scheme-assistant-project.onrender.com
